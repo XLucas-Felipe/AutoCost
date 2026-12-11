@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B0F">
+  <title>Registrar despesa | AutoCost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="js/dados.js"></script>
+  <script defer src="js/script.js"></script>
+</head>
+<body data-page="despesas" data-bs-theme="dark">
+  <div id="app" hidden>
+    <div class="shell">
+      <aside id="sidebar" class="sidebar">
+        <a class="brand" href="dashboard.html" aria-label="AutoCost">
+          <span class="logo-mark"><i data-lucide="gauge" aria-hidden="true"></i></span>
+          <span>Auto<span class="accent">Cost</span></span>
+        </a>
+        <p class="nav-caption">ESPAÇO DE TRABALHO</p>
+        <nav aria-label="Menu principal">
+          <a href="dashboard.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</a>
+          <a href="veiculos.html"><i data-lucide="car-front" aria-hidden="true"></i>Meus veículos</a>
+          <a href="despesas.html" aria-current="page"><i data-lucide="circle-plus" aria-hidden="true"></i>Registrar despesa</a>
+          <a href="historico.html"><i data-lucide="history" aria-hidden="true"></i>Histórico</a>
+        </nav>
+        <button id="logout" type="button"><i data-lucide="log-out" aria-hidden="true"></i>Sair</button>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div>
+            <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Abrir menu">
+              <i data-lucide="menu" aria-hidden="true"></i>
+            </button>
+            <span>Registrar despesa</span>
+          </div>
+          <span class="top-demo"><i data-lucide="flask-conical" aria-hidden="true"></i> Ambiente de demonstração</span>
+        </header>
+
+        <main id="main" class="content">
+          <div id="notice" role="status" aria-live="polite"></div>
+
+          <div class="page-heading">
+            <div>
+              <h1 id="page-title">Registrar despesa</h1>
+              <p>Registre um gasto e acompanhe seu impacto no custo do veículo.</p>
+            </div>
+            
+          </div>
+          <section id="missing-expense" class="panel empty" hidden>
+            <i data-lucide="inbox" aria-hidden="true"></i>
+            <h2>Despesa indisponível</h2>
+            <p>Esse registro não foi encontrado.</p>
+            <a class="btn action primary" href="historico.html"><i data-lucide="history" aria-hidden="true"></i>Histórico</a>
+          </section>
+          <section id="empty-garage" class="panel empty" hidden>
+            <i data-lucide="inbox" aria-hidden="true"></i>
+            <h2>Nenhum veículo cadastrado</h2>
+            <p>Cadastre um veículo para associar suas despesas.</p>
+            <a class="btn action primary" href="cadastro-veiculo.html"><i data-lucide="plus" aria-hidden="true"></i>Novo veículo</a>
+          </section>
+          <div id="expense-editor" class="expense-layout">
+            <form id="expense-form" class="panel form-panel">
+              <div class="form-grid two">
+                <label>Veículo
+                  <select class="form-select" name="vehicle" required>
+                
+                  </select>
+                </label>
+                <label>Categoria
+                  <select class="form-select" name="category" required>
+                    <option value="Combustível">Combustível</option>
+                    <option value="Manutenção">Manutenção</option>
+                    <option value="Pneus">Pneus</option>
+                    <option value="Seguro">Seguro</option>
+                    <option value="IPVA">IPVA</option>
+                    <option value="Depreciação">Depreciação</option>
+                    <option value="Estacionamento">Estacionamento</option>
+                    <option value="Multas">Multas</option>
+                    <option value="Financiamento">Financiamento</option>
+                  </select>
+                </label>
+                <label>Valor (R$)
+                  <input class="form-control" name="amount" type="number" required min="0.01" max="999999999" step="0.01">
+                </label>
+                <label>Data
+                  <input class="form-control" name="date" type="date" required min="1900-01-01">
+                </label>
+                <label>Periodicidade
+                  <select class="form-select" name="periodicity" required>
+                    <option value="mensal">Mensal</option>
+                    <option value="anual">Anual</option>
+                    <option value="vida">Por vida útil</option>
+                    <option value="avulsa" selected>Avulsa</option>
+                  </select>
+                </label>
+                <div id="category-detail">
+                  <label data-category="Combustível" hidden>Litros (opcional)
+                    <input class="form-control" name="detail" type="number" step="0.01" min="0" disabled>
+                  </label>
+                  <label data-category="Manutenção" hidden>Serviço realizado (opcional)
+                    <input class="form-control" name="detail" type="text" maxlength="100" disabled>
+                  </label>
+                  <label data-category="Pneus" hidden>Quantidade de pneus (opcional)
+                    <input class="form-control" name="detail" type="number" min="1" max="20" disabled>
+                  </label>
+                  <label data-category="Seguro" hidden>Seguradora (opcional)
+                    <input class="form-control" name="detail" type="text" maxlength="100" disabled>
+                  </label>
+                  <label data-category="IPVA" hidden>Exercício (opcional)
+                    <input class="form-control" name="detail" type="number" min="1900" max="2200" disabled>
+                  </label>
+                  <label data-category="Depreciação" hidden>Critério de estimativa (opcional)
+                    <input class="form-control" name="detail" type="text" maxlength="100" disabled>
+                  </label>
+                  <label data-category="Estacionamento" hidden>Local (opcional)
+                    <input class="form-control" name="detail" type="text" maxlength="100" disabled>
+                  </label>
+                  <label data-category="Multas" hidden>Número do auto (opcional)
+                    <input class="form-control" name="detail" type="text" maxlength="100" disabled>
+                  </label>
+                  <label data-category="Financiamento" hidden>Parcela ou contrato (opcional)
+                    <input class="form-control" name="detail" type="text" maxlength="100" disabled>
+                  </label>
+                </div>
+                <div id="life-detail" class="wide" hidden>
+                  <label>Vida útil estimada (km)
+                    <input class="form-control" name="lifeKm" type="number" min="1" max="9999999" disabled>
+                  </label>
+                  <small>O custo é distribuído pela vida útil, conforme a rodagem mensal do veículo.</small>
+                </div>
+                <label class="wide">Descrição
+                  <textarea class="form-control" name="description" rows="4" maxlength="500" placeholder="Descreva a despesa"></textarea>
+                </label>
+              </div>
+              <div class="form-actions">
+                <a id="cancel-form" class="btn action secondary" href="dashboard.html">Cancelar</a>
+                <button class="btn action primary" type="submit"><i data-lucide="check" aria-hidden="true"></i>Salvar despesa</button>
+              </div>
+            </form>
+            <aside class="panel integrations">
+              <h2>Importações simuladas</h2>
+              <p>Preencha o formulário com dados de exemplo e revise antes de salvar.</p>
+              <label class="btn action secondary upload">
+                <i data-lucide="scan-line" aria-hidden="true"></i>Selecionar nota fiscal
+                <input class="visually-hidden" type="file" id="ocr" accept="image/*,application/pdf">
+              </label>
+              <button type="button" class="btn action secondary" id="debts"><i data-lucide="landmark" aria-hidden="true"></i>Simular débitos públicos</button>
+            </aside>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  <noscript>Ative o JavaScript para usar o AutoCost.</noscript>
+</body>
+</html>
